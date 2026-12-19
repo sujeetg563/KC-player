@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- Monochrome themed icon: curved squircle badge with cutout logo silhouette -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M385,224 L639,224 C737,224 800,287 800,385 L800,639 C800,737 737,800 639,800 L385,800 C287,800 224,737 224,639 L224,385 C224,287 287,224 385,224 Z M380.1,368.9Q380.1,355.2,391.9,362.1L503,426.2Q508.1,429.1,504,433.2L443,494.2Q438.9,498.3,438.9,492.4L438.9,428.4Q438.9,422.5,433.8,419.6L416.5,409.6Q411.5,406.6,411.5,412.5L411.5,611.5Q411.5,617.4,416.5,614.4L433.8,604.4Q438.9,601.5,438.9,595.6L438.9,531.6Q438.9,525.7,443,529.8L504,590.8Q508.1,594.9,503,597.8L391.9,661.9Q380.1,668.8,380.1,655.1ZM468.1,516.1Q464,512,468.1,507.9L528.7,447.3Q532.8,443.2,537.9,446.1L636.3,503.2Q651.6,512,636.3,520.8L537.9,577.9Q532.8,580.8,528.7,576.7Z" />
+</vector>

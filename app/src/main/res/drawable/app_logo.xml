@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- Smooth curved squircle badge with transparent exterior -->
+    <path
+        android:fillColor="@color/kc_launcher_circle"
+        android:pathData="M297,24 L727,24 C893,24 1000,131 1000,297 L1000,727 C1000,893 893,1000 727,1000 L297,1000 C131,1000 24,893 24,727 L24,297 C24,131 131,24 297,24 Z" />
+    <path
+        android:fillColor="@color/kc_launcher_mark"
+        android:fillType="nonZero"
+        android:pathData="M304.7,287.2Q304.7,265.6,323.4,276.4L497.8,377.1Q505.8,381.7,499.4,388.2L403.6,484Q397.1,490.4,397.1,481.2L397.1,380.6Q397.1,371.4,389.1,366.8L362,351.1Q354,346.4,354,355.7L354,668.3Q354,677.5,362,672.9L389.1,657.2Q397.1,652.6,397.1,643.4L397.1,542.8Q397.1,533.6,403.6,540L499.4,635.8Q505.8,642.3,497.8,646.9L323.4,747.6Q304.7,758.4,304.7,736.8ZM443,518.5Q436.5,512,443,505.5L538.2,410.4Q544.6,403.9,552.7,408.5L707.3,498.1Q731.3,512,707.3,525.9L552.7,615.5Q544.6,620.1,538.2,613.6Z" />
+</vector>

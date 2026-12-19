@@ -1,0 +1,8 @@
+{
+  "name": "KC Player",
+  "description": "High-resolution video and audio player with gestures, visualizer, subtitle sync, and multi-queue management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

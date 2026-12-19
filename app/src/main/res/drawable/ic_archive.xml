@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Background rounded tile -->
+    <path
+        android:fillColor="#1E2438"
+        android:pathData="M0,0h24v24h-24z" />
+    <!-- Archive box body -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M7.5,19.5H16.5C19,19.5 20,18.3 20,15.8V9.2C20,6.7 19,5.5 16.5,5.5H7.5C5,5.5 4,6.7 4,9.2V15.8C4,18.3 5,19.5 7.5,19.5Z"
+        android:strokeWidth="1.6"
+        android:strokeColor="#9AA7C7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Top flap -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4.2,9.2H19.8"
+        android:strokeWidth="1.6"
+        android:strokeColor="#9AA7C7"
+        android:strokeLineCap="round" />
+    <!-- Zipper teeth center -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M12,5.6V14.5"
+        android:strokeWidth="1.6"
+        android:strokeColor="#F59E0B"
+        android:strokeLineCap="round" />
+    <!-- Zipper pull tab -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M10.4,13.6H13.6C14.1,13.6 14.5,14 14.5,14.5V15.8C14.5,16.4 14,16.9 13.4,16.9H10.6C10,16.9 9.5,16.4 9.5,15.8V14.5C9.5,14 9.9,13.6 10.4,13.6Z" />
+</vector>

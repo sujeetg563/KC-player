@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclude Private Vault credentials, hidden vault media, widget auth tokens, locked video metadata, and self-destruct payloads from Android Auto Backup -->
+    <exclude domain="sharedpref" path="kc_vault_security.xml" />
+    <exclude domain="sharedpref" path="kc_video_lock_prefs.xml" />
+    <exclude domain="sharedpref" path="kc_private_vault_paths.xml" />
+    <exclude domain="sharedpref" path="kc_widget_auth_prefs.xml" />
+    <exclude domain="file" path=".kc_private_vault" />
+    <exclude domain="file" path="video_lock_headers" />
+    <exclude domain="file" path="self_destruct" />
+</full-backup-content>

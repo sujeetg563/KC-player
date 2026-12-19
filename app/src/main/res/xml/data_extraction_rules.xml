@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Exclude Private Vault credentials, hidden vault media, widget auth tokens, locked video payloads, and self-destruct packages from cloud backup -->
+        <exclude domain="sharedpref" path="kc_vault_security.xml" />
+        <exclude domain="sharedpref" path="kc_video_lock_prefs.xml" />
+        <exclude domain="sharedpref" path="kc_private_vault_paths.xml" />
+        <exclude domain="sharedpref" path="kc_widget_auth_prefs.xml" />
+        <exclude domain="file" path=".kc_private_vault" />
+        <exclude domain="file" path="video_lock_headers" />
+        <exclude domain="file" path="self_destruct" />
+    </cloud-backup>
+    <device-transfer>
+        <!-- Also keep vault credentials, hidden vault media, widget auth tokens & ephemeral self-destruct packages local to the originating device -->
+        <exclude domain="sharedpref" path="kc_vault_security.xml" />
+        <exclude domain="sharedpref" path="kc_video_lock_prefs.xml" />
+        <exclude domain="sharedpref" path="kc_private_vault_paths.xml" />
+        <exclude domain="sharedpref" path="kc_widget_auth_prefs.xml" />
+        <exclude domain="file" path=".kc_private_vault" />
+        <exclude domain="file" path="video_lock_headers" />
+        <exclude domain="file" path="self_destruct" />
+    </device-transfer>
+</data-extraction-rules>

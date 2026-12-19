@@ -1,0 +1,24 @@
+name: Feature Request
+description: Suggest a new feature or improvement for KC Player
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature idea
+      description: Describe the feature you would like added.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Why would this help?
+      description: Explain the problem this feature solves or how it improves the app.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional context / mockups (optional)
+      description: Share examples, screenshots, or edge cases.
