@@ -132,6 +132,7 @@ jobs:
           fi
 
       - name: Rename APK & generate version.json
+        id: package
         env:
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
           VERSION_NAME: ${{ steps.version.outputs.version_name }}
@@ -169,6 +170,7 @@ jobs:
               f.write("\n")
           PY
           echo "SHA256: $SHA256"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
 
       - name: Commit updated version.json (manual release)
         if: github.event_name == 'workflow_dispatch'
@@ -195,6 +197,11 @@ jobs:
         with:
           tag_name: ${{ steps.version.outputs.release_tag }}
           name: KC Player v${{ steps.version.outputs.version_name }}
+          body: |
+            ${{ inputs.release_notes || 'KC Player release with stability fixes and improvements.' }}
+
+            **Integrity Check**
+            `sha256: ${{ steps.package.outputs.sha256 }}`
           files: |
             app/build/outputs/apk/release/KC-Player.apk
             version.json

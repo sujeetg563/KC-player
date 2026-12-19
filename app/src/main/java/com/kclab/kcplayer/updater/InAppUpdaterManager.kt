@@ -527,6 +527,11 @@ class InAppUpdaterManager(
                         throw IllegalStateException("Invalid APK package for KC Player")
                     }
 
+                    // 4. Verify signing certificate matches currently installed KC Player build
+                    if (!verifyApkSignerMatchesInstalled(tempFile.absolutePath)) {
+                        throw IllegalStateException("Security check failed: APK signature does not match installed app")
+                    }
+
                     if (targetFile.exists()) targetFile.delete()
                     if (!tempFile.renameTo(targetFile)) {
                         tempFile.copyTo(targetFile, overwrite = true)
@@ -727,6 +732,60 @@ class InAppUpdaterManager(
             app.packageManager.getPackageArchiveInfo(apkPath, 0)
         }
     }.getOrNull()
+
+    @Suppress("DEPRECATION")
+    private fun getSigningCertDigests(pkgInfo: android.content.pm.PackageInfo?): Set<String> {
+        if (pkgInfo == null) return emptySet()
+        val sigs = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val signingInfo = pkgInfo.signingInfo ?: return emptySet()
+            if (signingInfo.hasMultipleSigners()) signingInfo.apkContentsSigners else signingInfo.signingCertificateHistory
+        } else {
+            pkgInfo.signatures
+        } ?: return emptySet()
+        return sigs.mapNotNull { sig ->
+            runCatching {
+                MessageDigest.getInstance("SHA-256").digest(sig.toByteArray())
+                    .joinToString("") { "%02x".format(it) }
+            }.getOrNull()
+        }.toSet()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun verifyApkSignerMatchesInstalled(apkPath: String): Boolean {
+        val pm = app.packageManager
+        val installedInfo = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.getPackageInfo(
+                    app.packageName,
+                    PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES.toLong())
+                )
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                pm.getPackageInfo(app.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+            } else {
+                pm.getPackageInfo(app.packageName, PackageManager.GET_SIGNATURES)
+            }
+        }.getOrNull()
+        val archiveInfo = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.getPackageArchiveInfo(
+                    apkPath,
+                    PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES.toLong())
+                )
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                pm.getPackageArchiveInfo(apkPath, PackageManager.GET_SIGNING_CERTIFICATES)
+            } else {
+                pm.getPackageArchiveInfo(apkPath, PackageManager.GET_SIGNATURES)
+            }
+        }.getOrNull()
+
+        val installedCerts = getSigningCertDigests(installedInfo)
+        val archiveCerts = getSigningCertDigests(archiveInfo)
+        // If the platform returned signing certs for both packages, require at least one shared signer
+        if (installedCerts.isNotEmpty() && archiveCerts.isNotEmpty()) {
+            return installedCerts.intersect(archiveCerts).isNotEmpty()
+        }
+        return true
+    }
 
     private fun hasActiveNetwork(): Boolean {
         val cm = app.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false

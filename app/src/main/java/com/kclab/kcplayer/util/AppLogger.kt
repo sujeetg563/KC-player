@@ -65,11 +65,12 @@ object AppLogger {
 
     fun log(level: String, tag: String, message: String) {
         val normLevel = level.trim().uppercase(Locale.US)
-        if (normLevel != "ERROR" && normLevel != "CRASH") return
         val stamp = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
-        entries.add(0, LogEntry(stamp, normLevel, tag, message))
-        while (entries.size > MAX_LOGS) {
-            runCatching { entries.removeAt(entries.size - 1) }
+        if (normLevel == "ERROR" || normLevel == "CRASH") {
+            entries.add(0, LogEntry(stamp, normLevel, tag, message))
+            while (entries.size > MAX_LOGS) {
+                runCatching { entries.removeAt(entries.size - 1) }
+            }
         }
         runCatching {
             logFile?.appendText("[$stamp][$normLevel][$tag] $message\n")

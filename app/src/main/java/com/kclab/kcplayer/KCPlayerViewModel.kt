@@ -280,7 +280,17 @@ class KCPlayerViewModel(application: Application) : AndroidViewModel(application
         val shortsIncludeWa = prefs.getBoolean("include_whatsapp_in_shorts", true)
         val vaultPin = com.kclab.kcplayer.util.VaultPinSecurity.uiSentinelIfConfigured(app)
         val vaultBio = prefs.getBoolean("private_vault_biometric", true)
-        val savedUpdateJsonUrl = "https://raw.githubusercontent.com/sujeetg563/KC-Player/main/version.json"
+        val defaultUpdateJsonUrl = "https://raw.githubusercontent.com/sujeetg563/KC-Player/main/version.json"
+        val rawSavedUpdateUrl = prefs.getString("app_update_json_url", null)?.trim().orEmpty()
+        val savedUpdateJsonUrl = when {
+            rawSavedUpdateUrl.isBlank() -> defaultUpdateJsonUrl
+            rawSavedUpdateUrl.contains("sujeetg563/KC-Player-1.0.0", ignoreCase = true) -> {
+                rawSavedUpdateUrl.replace("KC-Player-1.0.0", "KC-Player", ignoreCase = true).also { migrated ->
+                    prefs.edit().putString("app_update_json_url", migrated).apply()
+                }
+            }
+            else -> rawSavedUpdateUrl
+        }
         val savedDirectApkUrl = prefs.getString("custom_direct_apk_url", "") ?: ""
         val savedStatusFolderUri = prefs.getString("whatsapp_status_folder_uri", null)
         val volSens = prefs.getFloat("volume_gesture_sensitivity", 1.0f)

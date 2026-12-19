@@ -17,7 +17,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         VideoChapterEntity::class
     ],
     version = 6,
-    exportSchema = false
+    exportSchema = true
 )
 abstract class KCPlayerDatabase : RoomDatabase() {
     abstract fun mediaDao(): MediaDao

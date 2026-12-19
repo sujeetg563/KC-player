@@ -269,7 +269,6 @@ fun NetworkStreamPage(
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             listOf(
-                                "HTTP" to "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
                                 "HTTPS" to "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
                                 "HLS .m3u8" to "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
                                 "DASH .mpd" to "https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd",

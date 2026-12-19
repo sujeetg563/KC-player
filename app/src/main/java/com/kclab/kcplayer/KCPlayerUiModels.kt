@@ -489,7 +489,7 @@ data class UiState(
     val bufferSizePreset: String = "Large (90s)",
     val accelerateSmoothVideo: Boolean = false,
     // Company, Version 1.0 & In-App Self Update
-    val appVersionName: String = "1.0",
+    val appVersionName: String = BuildConfig.VERSION_NAME,
     val companyName: String = "KC STUDIO LABS",
     val appUpdateJsonUrl: String = "https://raw.githubusercontent.com/sujeetg563/KC-Player/main/version.json",
     val customDirectApkUrl: String = "",

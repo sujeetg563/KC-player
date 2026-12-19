@@ -48,7 +48,7 @@ private fun resolveAppPackageCandidates(folderName: String, ownPackageName: Stri
     val lower = folderName.lowercase().trim()
     return when {
         lower.contains("kc player") || lower.contains("kcplayer") || lower.contains("kc_player") ||
-            lower.contains("qshot") || lower.contains("kcstudio") || lower == "kc" ->
+            lower.contains("qshot") || lower == "kc" ->
             listOf(ownPackageName)
         lower.contains("whatsapp business") || lower.contains("wa business") ->
             listOf("com.whatsapp.w4b", "com.whatsapp")
@@ -146,7 +146,7 @@ private fun loadSystemIconForFolder(context: Context, folderName: String): Image
 
     // 1. Direct KC Player own app icon check
     if (key.contains("kc player") || key.contains("kcplayer") || key.contains("kc_player") ||
-        key.contains("qshot") || key.contains("kcstudio") || key == "kc"
+        key.contains("qshot") || key == "kc"
     ) {
         val ownBitmap = runCatching {
             context.applicationInfo.loadIcon(pm).toBitmap(width = 128, height = 128).asImageBitmap()

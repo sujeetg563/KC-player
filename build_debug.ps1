@@ -1,9 +1,5 @@
 # KC Player - Debug APK Build Script
-$env:JAVA_HOME  = "C:\Program Files\Java\jdk-23"
-$env:ANDROID_HOME = "C:\Android"
-$env:PATH = "C:\Program Files\Java\jdk-23\bin;C:\Android\cmdline-tools\latest\bin;C:\Android\platform-tools;" + $env:PATH
-
-Set-Location "C:\Users\SE Sujeet\Documents\kc-player-1.0.0"
+Set-Location $PSScriptRoot
 
 Write-Host "=== Environment ===" -ForegroundColor Cyan
 Write-Host "JAVA_HOME  : $env:JAVA_HOME"
