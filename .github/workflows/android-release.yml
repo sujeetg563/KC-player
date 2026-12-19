@@ -42,9 +42,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - uses: android-actions/setup-android@v3
+
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.11.1"
           cache-read-only: false
 
       - name: Compute next app version
@@ -122,7 +123,13 @@ jobs:
           VERSION_CODE: ${{ steps.version.outputs.version_code }}
           VERSION_NAME: ${{ steps.version.outputs.version_name }}
           GRADLE_OPTS: "-Xmx4g -XX:MaxMetaspaceSize=1g -XX:+UseG1GC"
-        run: gradle assembleRelease -PappVersionCode="$VERSION_CODE" -PappVersionName="$VERSION_NAME" --build-cache --parallel --no-daemon --max-workers=4
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleRelease -PappVersionCode="$VERSION_CODE" -PappVersionName="$VERSION_NAME" --build-cache --parallel --no-daemon --max-workers=4
+          else
+            gradle assembleRelease -PappVersionCode="$VERSION_CODE" -PappVersionName="$VERSION_NAME" --build-cache --parallel --no-daemon --max-workers=4
+          fi
 
       - name: Rename APK & generate version.json
         env:
@@ -132,7 +139,10 @@ jobs:
           REPO: ${{ github.repository }}
           RELEASE_NOTES: ${{ inputs.release_notes }}
         run: |
-          APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          APK_PATH=$(find app/build/outputs/apk/release -name "app-release.apk" | head -n 1)
+          if [ -z "$APK_PATH" ]; then
+            APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          fi
           if [ -z "$APK_PATH" ]; then
             echo "::error::No release APK found in app/build/outputs/apk/release"
             exit 1
