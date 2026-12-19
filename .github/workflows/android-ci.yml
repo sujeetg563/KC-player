@@ -22,12 +22,24 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - uses: android-actions/setup-android@v3
+
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.11.1"
           cache-read-only: false
+
+      - name: Grant gradlew permission (if present)
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+          fi
 
       - name: Run Unit Tests & Compile Debug
         env:
           GRADLE_OPTS: "-Xmx4g -XX:MaxMetaspaceSize=1g -XX:+UseG1GC"
-        run: gradle :app:testDebugUnitTest --no-daemon --max-workers=4
+        run: |
+          if [ -f ./gradlew ]; then
+            ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon --max-workers=4
+          else
+            gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon --max-workers=4
+          fi
